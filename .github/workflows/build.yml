@@ -23,16 +23,28 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - run: npm ci || npm install
+      - run: npm install
+        working-directory: below-racing
+
       - run: npx cap add android
+        working-directory: below-racing
+
       - run: npx @capacitor/assets generate --android
+        working-directory: below-racing
+
       - run: npx cap sync android
+        working-directory: below-racing
+
       - run: sed -i 's/<activity/<activity android:screenOrientation="landscape"/' android/app/src/main/AndroidManifest.xml
+        working-directory: below-racing
+
       - run: chmod +x android/gradlew
+        working-directory: below-racing
+
       - run: ./gradlew assembleDebug --no-daemon
-        working-directory: android
+        working-directory: below-racing/android
 
       - uses: actions/upload-artifact@v4
         with:
           name: below-racing.apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: below-racing/android/app/build/outputs/apk/debug/app-debug.apk
