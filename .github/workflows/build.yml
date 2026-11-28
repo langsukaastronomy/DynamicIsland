@@ -8,9 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: below-racing
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
@@ -33,9 +30,9 @@ jobs:
       - run: sed -i 's/<activity/<activity android:screenOrientation="landscape"/' android/app/src/main/AndroidManifest.xml
       - run: chmod +x android/gradlew
       - run: ./gradlew assembleDebug --no-daemon
-        working-directory: below-racing/android
+        working-directory: android
 
       - uses: actions/upload-artifact@v4
         with:
           name: below-racing.apk
-          path: below-racing/android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
