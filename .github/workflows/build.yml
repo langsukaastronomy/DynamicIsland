@@ -43,7 +43,14 @@ jobs:
 
       - name: Build debug APK
         working-directory: LumiAssistant
-        run: ./gradlew assembleDebug --stacktrace --no-daemon
+        shell: bash
+        run: ./gradlew assembleDebug --console=plain --no-daemon 2>&1 | tee build.log
+
+      - name: Ringkasan error
+        if: failure()
+        working-directory: LumiAssistant
+        run: |
+          grep -n -E "What went wrong|error:|FAILED|CMake Error|ninja: build stopped" -A6 build.log | head -80
 
       - name: Upload APK 32 bit (armeabi-v7a)
         uses: actions/upload-artifact@v4
